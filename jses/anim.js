@@ -3,18 +3,27 @@
   const teks = judul.textContent;
   judul.setAttribute("aria-label", teks);
   judul.innerHTML = "";
-  [...teks].forEach((c, i) => {
-    const span = document.createElement("span");
-    span.className = "ch";
-    span.setAttribute("aria-hidden", "true");
-    span.textContent = c === " " ? "\u00A0" : c;
-    span.style.transitionDelay = (i * 60) + "ms";
-    judul.appendChild(span);
+  // pecah per KATA dulu, baru per huruf, supaya baris hanya putus di antara kata
+  let n = 0;
+  teks.split(" ").forEach((kata, i, arr) => {
+    const wrap = document.createElement("span");
+    wrap.className = "kata";
+    wrap.setAttribute("aria-hidden", "true");
+    [...kata].forEach((c) => {
+      const span = document.createElement("span");
+      span.className = "ch";
+      span.textContent = c;
+      span.style.transitionDelay = (n++ * 60) + "ms";
+      wrap.appendChild(span);
+    });
+    judul.appendChild(wrap);
+    if (i < arr.length - 1) judul.appendChild(document.createTextNode(" ")); // spasi asli = titik putus baris
   });
   requestAnimationFrame(() => {
     judul.classList.add("ready");
     document.getElementById("lead").classList.add("ready");
     document.getElementById("cta").classList.add("ready");
+    document.getElementById("penerima").classList.add("ready");
   });
 
   // 2) Card: muncul saat masuk layar, angka menghitung naik
@@ -39,4 +48,7 @@
     });
   }, { threshold: 0.2 });
 
-  document.querySelectorAll(".card").forEach((c) => observer.observe(c));
+  // Kartu baru diamati setelah cover dibuka, supaya animasi munculnya kelihatan
+  document.addEventListener("undangan:buka", () => {
+    document.querySelectorAll(".card").forEach((c) => observer.observe(c));
+  }, { once: true });
