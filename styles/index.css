@@ -6,8 +6,8 @@
     --accent: #386edb;
     --accent-soft: #90ded2;
     --line: #dde3e8;
-    --display: "Helvetica", serif;
-    --body: "Helvetica Neue", system-ui, sans-serif;
+    --display: "Helvetica", "Roboto",  serif;
+    --body: "Helvetica Neue", "Roboto", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
